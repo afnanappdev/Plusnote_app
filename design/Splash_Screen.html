@@ -1,0 +1,104 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plusnote — Splash</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="408c0d760220b1fd===../../design-systems/bright-gold/tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#FFFFFF',
+        'on-background': '#000000',
+        'surface': '#E5E5E5',
+        'on-surface': '#000000',
+        'surface-pressed': '#D4D4D4',
+        'on-surface-secondary': '#525E7D',
+        'navy': '#14213D',
+        'on-navy': '#FFFFFF',
+        'accent': '#FCA311',
+        'on-accent': '#000000',
+        'accent-text': '#A76A00',
+        'divider': '#D4D4D4',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'card': '16px',
+        'key': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+      },
+      fontFamily: {
+        'total': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'total-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'total-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md-medium': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'key-press': '100ms',
+        'tab-switch': '150ms',
+      },
+      transitionDelay: {
+        'key-press': '0ms',
+        'tab-switch': '0ms',
+      },
+      transitionTimingFunction: {
+        'key-press': 'ease-out',
+        'tab-switch': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-accent selection:text-on-accent">
+  <main class="min-h-screen w-full max-w-md mx-auto bg-background px-lg py-3xl flex flex-col items-center justify-between">
+    <div aria-hidden="true" class="h-6"></div>
+
+    <!-- Center Brand Lockup -->
+    <section aria-label="Plusnote brand" class="flex flex-col items-center text-center gap-lg">
+      <div class="w-28 h-28 rounded-key overflow-hidden bg-on-background">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCxJQR4V11Tt7WTDAqLvBjSsvxZGpHnaGV438a_8MFBq-tX280Kos9UyWkJL9WMuF4AvcEXnDS4GPmoO0_f0iant_Otk7qeJgJTSAYCE4KOH4LIrx25eOxWqp6rQ3bOwx-4mgAfOg9n5-iQuKz8HL_eHKP4Vv2ogsktApptSmXmYgZSdqOG4VgAuTVY1Z5H15-T3m-91PibupazFlD2OAbPjvuxvlLWaPNMHhVSlmyZ4-JoJMOAY81qqhs" alt="Plusnote app icon" class="w-full h-full object-cover" data-stitch-original-src="73cbcdd7eb26feda===../../uploads/minimalist-calculator-button-grid-81edcc.png">
+      </div>
+
+      <div class="flex flex-col items-center gap-xs">
+        <h1 class="font-total text-total-lg-mobile text-on-background" data-design-text-token="total-lg-mobile">Plusnote</h1>
+        <p class="font-body text-body-md text-on-surface-secondary" data-design-text-token="body-md">Named, searchable calculations</p>
+      </div>
+
+      <div aria-hidden="true" class="w-12 h-1 rounded-full bg-accent"></div>
+    </section>
+
+    <!-- Bottom Metadata -->
+    <footer class="flex flex-col items-center gap-xs">
+      <span class="font-label text-label-sm text-navy" data-design-text-token="label-sm">PKR • Offline ready</span>
+    </footer>
+  </main>
+
+
+</body></html>

@@ -1,0 +1,91 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+
+  --color-background: var(--pn-bg);
+  --color-on-background: var(--pn-on-bg);
+  --color-surface: var(--pn-surface);
+  --color-on-surface: var(--pn-on-surface);
+  --color-surface-pressed: var(--pn-surface-pressed);
+  --color-on-surface-secondary: var(--pn-on-surface-secondary);
+  --color-navy: var(--pn-navy);
+  --color-on-navy: var(--pn-on-navy);
+  --color-accent: var(--pn-accent);
+  --color-on-accent: var(--pn-on-accent);
+  --color-divider: var(--pn-divider);
+  --color-error: var(--pn-error);
+  --color-on-error: var(--pn-on-error);
+  --color-total: var(--pn-total);
+  --color-operator-bg: var(--pn-operator-bg);
+  --color-operator-text: var(--pn-operator-text);
+  --color-secondary-operator-text: var(--pn-secondary-operator-text);
+  --color-brand-highlight: var(--pn-brand-highlight);
+}
+
+:root {
+  --pn-bg: #FFFFFF;
+  --pn-on-bg: #000000;
+  --pn-surface: #E5E5E5;
+  --pn-on-surface: #000000;
+  --pn-surface-pressed: #D4D4D4;
+  --pn-on-surface-secondary: #525E7D;
+  --pn-navy: #14213D;
+  --pn-on-navy: #FFFFFF;
+  --pn-accent: #FCA311;
+  --pn-on-accent: #000000;
+  --pn-divider: #D4D4D4;
+  --pn-error: #BA1A1A;
+  --pn-on-error: #FFFFFF;
+  --pn-total: #14213D;
+  --pn-operator-bg: #14213D;
+  --pn-operator-text: #FFFFFF;
+  --pn-secondary-operator-text: #FFFFFF;
+  --pn-brand-highlight: #14213D;
+  color-scheme: light;
+}
+
+.dark {
+  --pn-bg: #000000;
+  --pn-on-bg: #FFFFFF;
+  --pn-surface: #14213D;
+  --pn-on-surface: #FFFFFF;
+  --pn-surface-pressed: #23304D;
+  --pn-on-surface-secondary: #B9C6EA;
+  --pn-navy: #14213D;
+  --pn-on-navy: #FFFFFF;
+  --pn-accent: #FCA311;
+  --pn-on-accent: #000000;
+  --pn-divider: #23304D;
+  --pn-error: #FF897D;
+  --pn-on-error: #410002;
+  --pn-total: #FCA311;
+  --pn-operator-bg: #14213D;
+  --pn-operator-text: #FCA311;
+  --pn-secondary-operator-text: #B9C6EA;
+  --pn-brand-highlight: #FCA311;
+  color-scheme: dark;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--pn-bg);
+    color: var(--pn-on-bg);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

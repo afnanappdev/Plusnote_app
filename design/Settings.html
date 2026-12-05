@@ -1,0 +1,250 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plusnote — Settings</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="1f2e143d17ae0da8===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#000000',
+        'on-background': '#FFFFFF',
+        'surface': '#14213D',
+        'on-surface': '#FFFFFF',
+        'surface-pressed': '#23304D',
+        'on-surface-secondary': '#B9C6EA',
+        'accent': '#FCA311',
+        'on-accent': '#000000',
+        'divider': '#23304D',
+        'error': '#FF897D',
+        'on-error': '#410002',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'card': '16px',
+        'key': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+      },
+      fontFamily: {
+        'total': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'total-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'total-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md-medium': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'key-press': '100ms',
+        'tab-switch': '150ms',
+      },
+      transitionDelay: {
+        'key-press': '0ms',
+        'tab-switch': '0ms',
+      },
+      transitionTimingFunction: {
+        'key-press': 'ease-out',
+        'tab-switch': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-accent selection:text-on-accent">
+  <div class="min-h-screen w-full max-w-md mx-auto bg-background flex flex-col justify-between relative">
+    <!-- Top App Header (matches sibling screens verbatim) -->
+    <header class="px-lg pt-lg pb-sm flex items-center justify-between gap-md">
+      <div class="flex items-center gap-sm">
+        <span class="material-symbols-outlined text-[22px] text-accent" aria-hidden="true">add_box</span>
+        <span class="font-headline text-headline-md text-on-background" data-design-text-token="headline-md">Plusnote</span>
+      </div>
+      <span class="font-label text-label-sm text-on-surface-secondary" data-design-text-token="label-sm">Preferences</span>
+    </header>
+
+    <!-- Main Workspace: Grouped Settings -->
+    <main class="flex-1 px-lg py-sm flex flex-col gap-xl pb-24">
+      <!-- Formatting & Currency -->
+      <section aria-label="Formatting and currency" class="flex flex-col gap-sm">
+        <h1 class="font-label text-label-sm text-on-surface-secondary px-xs" data-design-text-token="label-sm">Formatting &amp; currency</h1>
+
+        <!-- COMPONENT: card-elevated -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="filled" class="bg-surface rounded-card flex flex-col divide-y divide-divider">
+          <div class="p-lg flex items-center justify-between gap-md">
+            <div class="flex flex-col gap-xs">
+              <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Default currency</span>
+              <span class="font-label text-label-sm text-on-surface-secondary" data-design-text-token="label-sm">Shown on totals and notes</span>
+            </div>
+            <span class="font-body text-body-md-medium text-accent shrink-0" data-design-text-token="body-md-medium">PKR (Rs)</span>
+          </div>
+
+          <div class="p-lg flex items-center justify-between gap-md">
+            <div class="flex flex-col gap-xs">
+              <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Number grouping</span>
+              <span class="font-label text-label-sm text-on-surface-secondary" data-design-text-token="label-sm">Comma separator style</span>
+            </div>
+            <span class="font-body text-body-md-medium text-on-surface tabular-nums shrink-0" data-design-text-token="body-md-medium">1,234,567</span>
+          </div>
+
+          <div class="p-lg flex items-center justify-between gap-md">
+            <div class="flex flex-col gap-xs">
+              <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Decimal precision</span>
+              <span class="font-label text-label-sm text-on-surface-secondary" data-design-text-token="label-sm">Rounding for division and tax</span>
+            </div>
+            <span class="font-body text-body-md-medium text-on-surface shrink-0" data-design-text-token="body-md-medium">2 digits</span>
+          </div>
+        </article>
+      </section>
+
+      <!-- Calculator & Notes Behavior -->
+      <section aria-label="Calculator and notes behavior" class="flex flex-col gap-sm">
+        <h2 class="font-label text-label-sm text-on-surface-secondary px-xs" data-design-text-token="label-sm">Calculator &amp; notes</h2>
+
+        <!-- COMPONENT: card-elevated -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="filled" class="bg-surface rounded-card flex flex-col divide-y divide-divider">
+          <div class="p-lg flex items-center justify-between gap-md">
+            <div class="flex flex-col gap-xs">
+              <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Auto-save calculations</span>
+              <span class="font-label text-label-sm text-on-surface-secondary" data-design-text-token="label-sm">Save every total to Notes</span>
+            </div>
+            <button type="button" role="switch" aria-checked="true" aria-label="Auto-save calculations" data-toggle class="w-12 h-7 rounded-full bg-accent p-xs flex items-center justify-end transition-colors duration-key-press focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-background shrink-0">
+              <span class="w-5 h-5 rounded-full bg-on-accent"></span>
+            </button>
+          </div>
+
+          <div class="p-lg flex items-center justify-between gap-md">
+            <div class="flex flex-col gap-xs">
+              <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Key tap feedback</span>
+              <span class="font-label text-label-sm text-on-surface-secondary" data-design-text-token="label-sm">Light vibration on key press</span>
+            </div>
+            <button type="button" role="switch" aria-checked="true" aria-label="Key tap feedback" data-toggle class="w-12 h-7 rounded-full bg-accent p-xs flex items-center justify-end transition-colors duration-key-press focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-background shrink-0">
+              <span class="w-5 h-5 rounded-full bg-on-accent"></span>
+            </button>
+          </div>
+
+          <div class="p-lg flex items-center justify-between gap-md">
+            <div class="flex flex-col gap-xs">
+              <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Prompt for note title</span>
+              <span class="font-label text-label-sm text-on-surface-secondary" data-design-text-token="label-sm">Ask to name note on clear</span>
+            </div>
+            <button type="button" role="switch" aria-checked="false" aria-label="Prompt for note title" data-toggle class="w-12 h-7 rounded-full bg-background p-xs flex items-center justify-start transition-colors duration-key-press focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent shrink-0">
+              <span class="w-5 h-5 rounded-full bg-on-surface-secondary"></span>
+            </button>
+          </div>
+        </article>
+      </section>
+
+      <!-- Data & Backup -->
+      <section aria-label="Data and backup" class="flex flex-col gap-sm">
+        <h2 class="font-label text-label-sm text-on-surface-secondary px-xs" data-design-text-token="label-sm">Data &amp; backup</h2>
+
+        <!-- COMPONENT: card-elevated -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="filled" class="bg-surface rounded-card flex flex-col divide-y divide-divider">
+          <div class="p-lg flex items-center justify-between gap-md">
+            <div class="flex flex-col gap-xs">
+              <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Local backup</span>
+              <span id="backup-status" class="font-label text-label-sm text-on-surface-secondary" data-design-text-token="label-sm">Last saved today, 12:40 PM</span>
+            </div>
+            <button id="backup-now-btn" type="button" class="font-label text-label-sm text-accent hover:opacity-80 transition-opacity duration-key-press focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm px-sm py-xs shrink-0">
+              <span data-design-text-token="label-sm">Back up now</span>
+            </button>
+          </div>
+
+          <div class="p-lg flex items-center justify-between gap-md">
+            <div class="flex flex-col gap-xs">
+              <span class="font-body text-body-md text-error" data-design-text-token="body-md">Clear all saved notes</span>
+              <span class="font-label text-label-sm text-on-surface-secondary" data-design-text-token="label-sm">Remove every calculation from history</span>
+            </div>
+            <span class="material-symbols-outlined text-[20px] text-error shrink-0" aria-hidden="true">delete_outline</span>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <!-- Floating Action Button (New Calculation) -->
+    <!-- COMPONENT: button-icon -->
+    <button id="fab-new-note" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="New calculation note" class="bg-accent text-on-accent w-14 h-14 rounded-full inline-flex items-center justify-center fixed bottom-20 right-lg z-20 transition-colors duration-key-press ease-key-press hover:opacity-90 active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-background">
+      <span class="material-symbols-outlined text-[24px]" aria-hidden="true">add</span>
+    </button>
+
+    <!-- Bottom Navigation Bar (4 Tabs, Settings active) -->
+    <!-- COMPONENT: tabs-with-icon -->
+    <nav data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon" aria-label="Primary navigation" class="w-full bg-background border-t border-divider pt-sm pb-md sticky bottom-0 z-10">
+      <div role="tablist" aria-label="App sections" class="grid grid-cols-4">
+        <button role="tab" id="tab-calculator" aria-selected="false" tabindex="-1" type="button" class="flex flex-col items-center justify-center gap-xs py-xs text-on-surface-secondary hover:text-on-surface transition-colors duration-tab-switch ease-tab-switch focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">calculate</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Calculator</span>
+        </button>
+        <button role="tab" id="tab-notes" aria-selected="false" tabindex="-1" type="button" class="flex flex-col items-center justify-center gap-xs py-xs text-on-surface-secondary hover:text-on-surface transition-colors duration-tab-switch ease-tab-switch focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">description</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Notes</span>
+        </button>
+        <button role="tab" id="tab-tools" aria-selected="false" tabindex="-1" type="button" class="flex flex-col items-center justify-center gap-xs py-xs text-on-surface-secondary hover:text-on-surface transition-colors duration-tab-switch ease-tab-switch focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">handyman</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Tools</span>
+        </button>
+        <button role="tab" id="tab-settings" aria-selected="true" tabindex="0" type="button" class="flex flex-col items-center justify-center gap-xs py-xs text-accent transition-colors duration-tab-switch ease-tab-switch focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">settings</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Settings</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      document.querySelectorAll('[data-toggle]').forEach(function (toggle) {
+        toggle.addEventListener('click', function () {
+          const isChecked = toggle.getAttribute('aria-checked') === 'true';
+          const next = !isChecked;
+          toggle.setAttribute('aria-checked', String(next));
+          const knob = toggle.firstElementChild;
+
+          if (next) {
+            toggle.classList.remove('bg-background', 'justify-start');
+            toggle.classList.add('bg-accent', 'justify-end');
+            knob.classList.remove('bg-on-surface-secondary');
+            knob.classList.add('bg-on-accent');
+          } else {
+            toggle.classList.remove('bg-accent', 'justify-end');
+            toggle.classList.add('bg-background', 'justify-start');
+            knob.classList.remove('bg-on-accent');
+            knob.classList.add('bg-on-surface-secondary');
+          }
+        });
+      });
+
+      const backupBtn = document.getElementById('backup-now-btn');
+      const backupStatus = document.getElementById('backup-status');
+      backupBtn.addEventListener('click', function () {
+        backupStatus.textContent = 'Backup updated just now';
+      });
+    })();
+  </script>
+
+
+</body></html>

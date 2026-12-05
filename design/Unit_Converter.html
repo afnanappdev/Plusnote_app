@@ -1,0 +1,247 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plusnote — Length Converter</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="1f2e143d17ae0da8===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#000000',
+        'on-background': '#FFFFFF',
+        'surface': '#14213D',
+        'on-surface': '#FFFFFF',
+        'surface-pressed': '#23304D',
+        'on-surface-secondary': '#B9C6EA',
+        'accent': '#FCA311',
+        'on-accent': '#000000',
+        'divider': '#23304D',
+        'error': '#FF897D',
+        'on-error': '#410002',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'card': '16px',
+        'key': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+      },
+      fontFamily: {
+        'total': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'total-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'total-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md-medium': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'key-press': '100ms',
+        'tab-switch': '150ms',
+      },
+      transitionDelay: {
+        'key-press': '0ms',
+        'tab-switch': '0ms',
+      },
+      transitionTimingFunction: {
+        'key-press': 'ease-out',
+        'tab-switch': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-accent selection:text-on-accent">
+  <div class="min-h-screen w-full max-w-md mx-auto bg-background flex flex-col justify-between relative">
+    <!-- Contextual Detail Header: Back button, Title, Swap action -->
+    <header class="px-lg pt-lg pb-sm flex items-center justify-between gap-md">
+      <div class="flex items-center gap-sm">
+        <button type="button" aria-label="Back to Tools" class="w-10 h-10 -ml-sm rounded-full inline-flex items-center justify-center text-on-surface hover:bg-surface transition-colors duration-key-press focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">arrow_back</span>
+        </button>
+        <span class="font-headline text-headline-md text-on-background" data-design-text-token="headline-md">Length converter</span>
+      </div>
+      <button id="swap-units-btn" type="button" aria-label="Swap units" class="w-10 h-10 -mr-sm rounded-full inline-flex items-center justify-center text-accent hover:bg-surface transition-colors duration-key-press focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">swap_vert</span>
+      </button>
+    </header>
+
+    <!-- Main Workspace: Converter Card + Equivalents -->
+    <main class="flex-1 px-lg py-sm flex flex-col gap-xl pb-24">
+      <!-- Converter Card -->
+      <section aria-label="Length conversion">
+        <!-- COMPONENT: card-action -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface rounded-card p-lg flex flex-col gap-md">
+          <div class="flex items-center justify-between gap-md border-b border-divider pb-md">
+            <div class="flex flex-col gap-xs flex-1 min-w-0">
+              <label for="unit-input" class="font-label text-label-sm text-on-surface-secondary" data-design-text-token="label-sm">From value</label>
+              <input id="unit-input" type="text" inputmode="decimal" value="1,250" aria-label="Input value" class="w-full bg-transparent border-0 p-0 font-headline text-headline-md text-on-surface tabular-nums focus:outline-none focus:ring-0">
+            </div>
+            <select id="from-unit" aria-label="From unit" class="bg-background border border-divider rounded-sm px-md py-sm font-label text-label-sm text-on-surface focus:outline-none focus:border-accent focus-visible:ring-2 focus-visible:ring-accent">
+              <option value="m" selected>Meters (m)</option>
+              <option value="km">Kilometers (km)</option>
+              <option value="cm">Centimeters (cm)</option>
+              <option value="ft">Feet (ft)</option>
+            </select>
+          </div>
+
+          <div class="flex items-end justify-between gap-md">
+            <div class="flex flex-col gap-xs min-w-0">
+              <span class="font-label text-label-sm text-on-surface-secondary" data-design-text-token="label-sm">Converted result</span>
+              <h1 id="unit-output" class="font-total text-total-lg-mobile text-accent tabular-nums" data-design-text-token="total-lg-mobile">4,101.05 ft</h1>
+            </div>
+            <select id="to-unit" aria-label="To unit" class="bg-background border border-divider rounded-sm px-md py-sm font-label text-label-sm text-on-surface focus:outline-none focus:border-accent focus-visible:ring-2 focus-visible:ring-accent">
+              <option value="ft" selected>Feet (ft)</option>
+              <option value="m">Meters (m)</option>
+              <option value="km">Kilometers (km)</option>
+              <option value="cm">Centimeters (cm)</option>
+            </select>
+          </div>
+
+          <footer class="pt-sm border-t border-divider flex items-center justify-between gap-md">
+            <span id="unit-save-status" class="font-label text-label-sm text-on-surface-secondary" data-design-text-token="label-sm">1 m = 3.28084 ft</span>
+            <!-- COMPONENT: button-primary -->
+            <button id="save-unit-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="bg-accent text-on-accent font-body text-body-md-medium px-lg py-sm rounded-key transition-colors duration-key-press ease-key-press hover:opacity-90 active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-background shrink-0">
+              <span data-design-text-token="body-md-medium">Save note</span>
+            </button>
+          </footer>
+        </article>
+      </section>
+
+      <!-- All Equivalents -->
+      <section aria-label="Equivalent measurements" class="flex flex-col gap-sm">
+        <h2 class="font-label text-label-sm text-on-surface-secondary px-xs" data-design-text-token="label-sm">Quick equivalents</h2>
+
+        <!-- COMPONENT: card-elevated -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="filled" class="bg-surface rounded-card flex flex-col divide-y divide-divider">
+          <div class="p-lg flex items-center justify-between gap-md">
+            <span class="font-body text-body-md text-on-surface-secondary" data-design-text-token="body-md">Kilometers</span>
+            <span id="eq-km" class="font-body text-body-md-medium text-on-surface tabular-nums" data-design-text-token="body-md-medium">1.25 km</span>
+          </div>
+          <div class="p-lg flex items-center justify-between gap-md">
+            <span class="font-body text-body-md text-on-surface-secondary" data-design-text-token="body-md">Meters</span>
+            <span id="eq-m" class="font-body text-body-md-medium text-on-surface tabular-nums" data-design-text-token="body-md-medium">1,250 m</span>
+          </div>
+          <div class="p-lg flex items-center justify-between gap-md">
+            <span class="font-body text-body-md text-on-surface-secondary" data-design-text-token="body-md">Centimeters</span>
+            <span id="eq-cm" class="font-body text-body-md-medium text-on-surface tabular-nums" data-design-text-token="body-md-medium">125,000 cm</span>
+          </div>
+          <div class="p-lg flex items-center justify-between gap-md">
+            <span class="font-body text-body-md text-on-surface-secondary" data-design-text-token="body-md">Feet</span>
+            <span id="eq-ft" class="font-body text-body-md-medium text-on-surface tabular-nums" data-design-text-token="body-md-medium">4,101.05 ft</span>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <!-- Floating Action Button (New Calculation) -->
+    <!-- COMPONENT: button-icon -->
+    <button id="fab-new-note" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="New calculation note" class="bg-accent text-on-accent w-14 h-14 rounded-full inline-flex items-center justify-center fixed bottom-20 right-lg z-20 transition-colors duration-key-press ease-key-press hover:opacity-90 active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-background">
+      <span class="material-symbols-outlined text-[24px]" aria-hidden="true">add</span>
+    </button>
+
+    <!-- Bottom Navigation Bar (4 Tabs, Tools active) -->
+    <!-- COMPONENT: tabs-with-icon -->
+    <nav data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon" aria-label="Primary navigation" class="w-full bg-background border-t border-divider pt-sm pb-md sticky bottom-0 z-10">
+      <div role="tablist" aria-label="App sections" class="grid grid-cols-4">
+        <button role="tab" id="tab-calculator" aria-selected="false" tabindex="-1" type="button" class="flex flex-col items-center justify-center gap-xs py-xs text-on-surface-secondary hover:text-on-surface transition-colors duration-tab-switch ease-tab-switch focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">calculate</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Calculator</span>
+        </button>
+        <button role="tab" id="tab-notes" aria-selected="false" tabindex="-1" type="button" class="flex flex-col items-center justify-center gap-xs py-xs text-on-surface-secondary hover:text-on-surface transition-colors duration-tab-switch ease-tab-switch focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">description</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Notes</span>
+        </button>
+        <button role="tab" id="tab-tools" aria-selected="true" tabindex="0" type="button" class="flex flex-col items-center justify-center gap-xs py-xs text-accent transition-colors duration-tab-switch ease-tab-switch focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">handyman</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Tools</span>
+        </button>
+        <button role="tab" id="tab-settings" aria-selected="false" tabindex="-1" type="button" class="flex flex-col items-center justify-center gap-xs py-xs text-on-surface-secondary hover:text-on-surface transition-colors duration-tab-switch ease-tab-switch focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">settings</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Settings</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      const toMeters = {
+        m: 1,
+        km: 1000,
+        cm: 0.01,
+        ft: 0.3048
+      };
+
+      const inputEl = document.getElementById('unit-input');
+      const fromEl = document.getElementById('from-unit');
+      const toEl = document.getElementById('to-unit');
+      const outputEl = document.getElementById('unit-output');
+      const statusEl = document.getElementById('unit-save-status');
+      const swapBtn = document.getElementById('swap-units-btn');
+      const saveBtn = document.getElementById('save-unit-btn');
+
+      const eqKm = document.getElementById('eq-km');
+      const eqM = document.getElementById('eq-m');
+      const eqCm = document.getElementById('eq-cm');
+      const eqFt = document.getElementById('eq-ft');
+
+      function fmt(n) {
+        return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+      }
+
+      function update() {
+        const val = parseFloat(inputEl.value.replace(/,/g, '')) || 0;
+        const meters = val * toMeters[fromEl.value];
+        const targetVal = meters / toMeters[toEl.value];
+        outputEl.textContent = fmt(targetVal) + ' ' + toEl.value;
+        const ratio = toMeters[fromEl.value] / toMeters[toEl.value];
+        statusEl.textContent = '1 ' + fromEl.value + ' = ' + ratio.toLocaleString('en-US', { maximumFractionDigits: 5 }) + ' ' + toEl.value;
+
+        eqKm.textContent = fmt(meters / 1000) + ' km';
+        eqM.textContent = fmt(meters) + ' m';
+        eqCm.textContent = fmt(meters / 0.01) + ' cm';
+        eqFt.textContent = fmt(meters / 0.3048) + ' ft';
+      }
+
+      inputEl.addEventListener('input', update);
+      fromEl.addEventListener('change', update);
+      toEl.addEventListener('change', update);
+      swapBtn.addEventListener('click', function () {
+        const tmp = fromEl.value;
+        fromEl.value = toEl.value;
+        toEl.value = tmp;
+        update();
+      });
+      saveBtn.addEventListener('click', function () {
+        statusEl.textContent = 'Saved to Notes';
+      });
+    })();
+  </script>
+
+
+</body></html>

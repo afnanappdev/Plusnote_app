@@ -1,0 +1,238 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plusnote — Saved Notes</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="1f2e143d17ae0da8===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#000000',
+        'on-background': '#FFFFFF',
+        'surface': '#14213D',
+        'on-surface': '#FFFFFF',
+        'surface-pressed': '#23304D',
+        'on-surface-secondary': '#B9C6EA',
+        'accent': '#FCA311',
+        'on-accent': '#000000',
+        'divider': '#23304D',
+        'error': '#FF897D',
+        'on-error': '#410002',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'card': '16px',
+        'key': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+      },
+      fontFamily: {
+        'total': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'total-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'total-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md-medium': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'key-press': '100ms',
+        'tab-switch': '150ms',
+      },
+      transitionDelay: {
+        'key-press': '0ms',
+        'tab-switch': '0ms',
+      },
+      transitionTimingFunction: {
+        'key-press': 'ease-out',
+        'tab-switch': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-accent selection:text-on-accent">
+  <div class="min-h-screen w-full max-w-md mx-auto bg-background flex flex-col justify-between relative">
+    <!-- Top App Header (matches Calculator shell verbatim) -->
+    <header class="px-lg pt-lg pb-sm flex items-center justify-between gap-md">
+      <div class="flex items-center gap-sm">
+        <span class="material-symbols-outlined text-[22px] text-accent" aria-hidden="true">add_box</span>
+        <span class="font-headline text-headline-md text-on-background" data-design-text-token="headline-md">Plusnote</span>
+      </div>
+      <span id="notes-count" class="font-label text-label-sm text-on-surface-secondary tabular-nums" data-design-text-token="label-sm">5 saved notes</span>
+    </header>
+
+    <!-- Main Workspace: Search Bar + Saved Notes List -->
+    <main class="flex-1 px-lg py-sm flex flex-col gap-lg pb-24">
+      <!-- Search Bar -->
+      <section aria-label="Search saved notes">
+        <div class="bg-surface rounded-card px-lg py-md flex items-center gap-md border border-divider focus-within:border-accent transition-colors duration-key-press">
+          <span class="material-symbols-outlined text-[20px] text-on-surface-secondary shrink-0" aria-hidden="true">search</span>
+          <input id="notes-search-input" type="search" placeholder="Search notes or amounts" aria-label="Search saved notes" class="w-full bg-transparent border-0 p-0 font-body text-body-md text-on-surface placeholder:text-on-surface-secondary focus:outline-none focus:ring-0">
+        </div>
+      </section>
+
+      <!-- Notes List -->
+      <section aria-label="Saved calculation notes" class="flex flex-col gap-md">
+        <div class="flex items-center justify-between px-xs">
+          <h1 class="font-label text-label-sm text-on-surface-secondary" data-design-text-token="label-sm">Recent calculations</h1>
+          <span class="font-label text-label-sm text-on-surface-secondary" data-design-text-token="label-sm">PKR</span>
+        </div>
+
+        <div id="notes-list" class="grid grid-cols-1 gap-md">
+          <!-- Note 1: December expenses -->
+          <!-- COMPONENT: card-interactive -->
+          <a href="#note-december-expenses" data-note-item data-search="december expenses 45000 25000 12500 7500" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface hover:bg-surface-pressed rounded-card p-lg flex flex-col gap-sm transition-colors duration-key-press ease-key-press focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <header class="flex items-center justify-between gap-sm">
+              <h2 class="font-body text-body-md-medium text-on-surface" data-design-text-token="body-md-medium">December expenses</h2>
+              <span class="font-label text-label-sm text-on-surface-secondary shrink-0" data-design-text-token="label-sm">Today, 12:40 PM</span>
+            </header>
+            <div class="flex items-baseline justify-between gap-md">
+              <p class="font-body text-body-md text-on-surface-secondary tabular-nums" data-design-text-token="body-md">25,000 + 12,500 + 7,500</p>
+              <span class="font-body text-body-md-medium text-accent tabular-nums shrink-0" data-design-text-token="body-md-medium">Rs 45,000</span>
+            </div>
+          </a>
+
+          <!-- Note 2: Shop order 14 -->
+          <!-- COMPONENT: card-interactive -->
+          <a href="#note-shop-order-14" data-note-item data-search="shop order 14 28000 18400 9600" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface hover:bg-surface-pressed rounded-card p-lg flex flex-col gap-sm transition-colors duration-key-press ease-key-press focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <header class="flex items-center justify-between gap-sm">
+              <h2 class="font-body text-body-md-medium text-on-surface" data-design-text-token="body-md-medium">Shop order 14</h2>
+              <span class="font-label text-label-sm text-on-surface-secondary shrink-0" data-design-text-token="label-sm">Yesterday</span>
+            </header>
+            <div class="flex items-baseline justify-between gap-md">
+              <p class="font-body text-body-md text-on-surface-secondary tabular-nums" data-design-text-token="body-md">18,400 + 9,600</p>
+              <span class="font-body text-body-md-medium text-accent tabular-nums shrink-0" data-design-text-token="body-md-medium">Rs 28,000</span>
+            </div>
+          </a>
+
+          <!-- Note 3: Car loan -->
+          <!-- COMPONENT: card-interactive -->
+          <a href="#note-car-loan" data-note-item data-search="car loan 1440000 120000 12" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface hover:bg-surface-pressed rounded-card p-lg flex flex-col gap-sm transition-colors duration-key-press ease-key-press focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <header class="flex items-center justify-between gap-sm">
+              <h2 class="font-body text-body-md-medium text-on-surface" data-design-text-token="body-md-medium">Car loan</h2>
+              <span class="font-label text-label-sm text-on-surface-secondary shrink-0" data-design-text-token="label-sm">Dec 2</span>
+            </header>
+            <div class="flex items-baseline justify-between gap-md">
+              <p class="font-body text-body-md text-on-surface-secondary tabular-nums" data-design-text-token="body-md">120,000 × 12</p>
+              <span class="font-body text-body-md-medium text-accent tabular-nums shrink-0" data-design-text-token="body-md-medium">Rs 1,440,000</span>
+            </div>
+          </a>
+
+          <!-- Note 4: Home utilities -->
+          <!-- COMPONENT: card-interactive -->
+          <a href="#note-home-utilities" data-note-item data-search="home utilities 14850 9200 3450 2200" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface hover:bg-surface-pressed rounded-card p-lg flex flex-col gap-sm transition-colors duration-key-press ease-key-press focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <header class="flex items-center justify-between gap-sm">
+              <h2 class="font-body text-body-md-medium text-on-surface" data-design-text-token="body-md-medium">Home utilities</h2>
+              <span class="font-label text-label-sm text-on-surface-secondary shrink-0" data-design-text-token="label-sm">Nov 29</span>
+            </header>
+            <div class="flex items-baseline justify-between gap-md">
+              <p class="font-body text-body-md text-on-surface-secondary tabular-nums" data-design-text-token="body-md">9,200 + 3,450 + 2,200</p>
+              <span class="font-body text-body-md-medium text-accent tabular-nums shrink-0" data-design-text-token="body-md-medium">Rs 14,850</span>
+            </div>
+          </a>
+
+          <!-- Note 5: Office supplies -->
+          <!-- COMPONENT: card-interactive -->
+          <a href="#note-office-supplies" data-note-item data-search="office supplies 9200 5400 3800" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface hover:bg-surface-pressed rounded-card p-lg flex flex-col gap-sm transition-colors duration-key-press ease-key-press focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <header class="flex items-center justify-between gap-sm">
+              <h2 class="font-body text-body-md-medium text-on-surface" data-design-text-token="body-md-medium">Office supplies</h2>
+              <span class="font-label text-label-sm text-on-surface-secondary shrink-0" data-design-text-token="label-sm">Nov 24</span>
+            </header>
+            <div class="flex items-baseline justify-between gap-md">
+              <p class="font-body text-body-md text-on-surface-secondary tabular-nums" data-design-text-token="body-md">5,400 + 3,800</p>
+              <span class="font-body text-body-md-medium text-accent tabular-nums shrink-0" data-design-text-token="body-md-medium">Rs 9,200</span>
+            </div>
+          </a>
+        </div>
+
+        <!-- Empty search state (hidden by default) -->
+        <div id="notes-empty" class="hidden bg-surface rounded-card p-2xl text-center flex-col items-center gap-sm">
+          <span class="material-symbols-outlined text-[28px] text-on-surface-secondary" aria-hidden="true">search_off</span>
+          <p class="font-body text-body-md text-on-surface" data-design-text-token="body-md">No matching notes</p>
+          <span class="font-label text-label-sm text-on-surface-secondary" data-design-text-token="label-sm">Try another title or amount</span>
+        </div>
+      </section>
+    </main>
+
+    <!-- Floating Action Button (New Calculation) -->
+    <!-- COMPONENT: button-icon -->
+    <button id="fab-new-note" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="New calculation note" class="bg-accent text-on-accent w-14 h-14 rounded-full inline-flex items-center justify-center fixed bottom-20 right-lg z-20 transition-colors duration-key-press ease-key-press hover:opacity-90 active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-background">
+      <span class="material-symbols-outlined text-[24px]" aria-hidden="true">add</span>
+    </button>
+
+    <!-- Bottom Navigation Bar (4 Tabs, Notes active) -->
+    <!-- COMPONENT: tabs-with-icon -->
+    <nav data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon" aria-label="Primary navigation" class="w-full bg-background border-t border-divider pt-sm pb-md sticky bottom-0 z-10">
+      <div role="tablist" aria-label="App sections" class="grid grid-cols-4">
+        <button role="tab" id="tab-calculator" aria-selected="false" tabindex="-1" type="button" class="flex flex-col items-center justify-center gap-xs py-xs text-on-surface-secondary hover:text-on-surface transition-colors duration-tab-switch ease-tab-switch focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">calculate</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Calculator</span>
+        </button>
+        <button role="tab" id="tab-notes" aria-selected="true" tabindex="0" type="button" class="flex flex-col items-center justify-center gap-xs py-xs text-accent transition-colors duration-tab-switch ease-tab-switch focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">description</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Notes</span>
+        </button>
+        <button role="tab" id="tab-tools" aria-selected="false" tabindex="-1" type="button" class="flex flex-col items-center justify-center gap-xs py-xs text-on-surface-secondary hover:text-on-surface transition-colors duration-tab-switch ease-tab-switch focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">handyman</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Tools</span>
+        </button>
+        <button role="tab" id="tab-settings" aria-selected="false" tabindex="-1" type="button" class="flex flex-col items-center justify-center gap-xs py-xs text-on-surface-secondary hover:text-on-surface transition-colors duration-tab-switch ease-tab-switch focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">settings</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Settings</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      const searchInput = document.getElementById('notes-search-input');
+      const items = Array.from(document.querySelectorAll('[data-note-item]'));
+      const emptyState = document.getElementById('notes-empty');
+      const countEl = document.getElementById('notes-count');
+
+      searchInput.addEventListener('input', function () {
+        const query = searchInput.value.trim().toLowerCase().replace(/,/g, '');
+        let visibleCount = 0;
+
+        items.forEach(function (item) {
+          const text = (item.getAttribute('data-search') || '') + ' ' + item.textContent.toLowerCase().replace(/,/g, '');
+          const match = !query || text.includes(query);
+          item.classList.toggle('hidden', !match);
+          if (match) visibleCount += 1;
+        });
+
+        countEl.textContent = visibleCount === 1 ? '1 saved note' : visibleCount + ' saved notes';
+        emptyState.classList.toggle('hidden', visibleCount > 0);
+        emptyState.classList.toggle('flex', visibleCount === 0);
+      });
+    })();
+  </script>
+
+
+</body></html>

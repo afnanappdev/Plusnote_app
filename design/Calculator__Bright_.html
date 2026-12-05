@@ -1,0 +1,311 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plusnote — Calculator (Bright)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="408c0d760220b1fd===../../design-systems/bright-gold/tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#FFFFFF',
+        'on-background': '#000000',
+        'surface': '#E5E5E5',
+        'on-surface': '#000000',
+        'surface-pressed': '#D4D4D4',
+        'on-surface-secondary': '#525E7D',
+        'navy': '#14213D',
+        'on-navy': '#FFFFFF',
+        'accent': '#FCA311',
+        'on-accent': '#000000',
+        'accent-text': '#A76A00',
+        'divider': '#D4D4D4',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'card': '16px',
+        'key': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+      },
+      fontFamily: {
+        'total': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'total-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'total-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md-medium': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'key-press': '100ms',
+        'tab-switch': '150ms',
+      },
+      transitionDelay: {
+        'key-press': '0ms',
+        'tab-switch': '0ms',
+      },
+      transitionTimingFunction: {
+        'key-press': 'ease-out',
+        'tab-switch': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-accent selection:text-on-accent">
+  <div class="min-h-screen w-full max-w-md mx-auto bg-background flex flex-col justify-between">
+    <!-- Top App Header -->
+    <header class="px-lg pt-lg pb-sm flex items-center justify-between gap-md">
+      <div class="flex items-center gap-sm">
+        <span class="w-7 h-7 rounded-sm bg-accent text-on-accent inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+        </span>
+        <span class="font-headline text-headline-md text-on-background" data-design-text-token="headline-md">Plusnote</span>
+      </div>
+      <span id="save-status" class="font-label text-label-sm text-on-surface-secondary" data-design-text-token="label-sm">Saved to Notes</span>
+    </header>
+
+    <!-- Main Workspace: Calculation Note Card + Keypad -->
+    <main class="flex-1 px-lg py-sm flex flex-col justify-between gap-xl">
+      <!-- Calculation Note Display Card -->
+      <section aria-label="Active calculation note" class="relative">
+        <!-- COMPONENT: card-elevated -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="filled" class="bg-surface rounded-card p-lg flex flex-col gap-md">
+          <header class="flex items-center justify-between gap-sm border-b border-divider pb-md">
+            <div class="flex-1 min-w-0 flex flex-col gap-xs">
+              <label for="note-title-input" class="font-label text-label-sm text-on-surface-secondary" data-design-text-token="label-sm">Note title</label>
+              <input id="note-title-input" type="text" value="December expenses" aria-label="Note title" class="w-full bg-transparent border-0 p-0 font-body text-body-md-medium text-on-surface focus:outline-none focus:ring-0">
+            </div>
+            <span class="font-label text-label-sm text-on-surface-secondary shrink-0" data-design-text-token="label-sm">Today</span>
+          </header>
+
+          <div class="flex flex-col items-end gap-sm pt-xs pb-md">
+            <p id="calc-expression" class="font-body text-body-md text-on-surface-secondary tabular-nums text-right w-full break-words" data-design-text-token="body-md">25,000 + 12,500 + 7,500</p>
+            <h1 id="calc-total" class="font-total text-total-lg-mobile text-navy tabular-nums text-right w-full" data-design-text-token="total-lg-mobile">Rs 45,000</h1>
+          </div>
+        </article>
+
+        <!-- Floating Action Button (Save / New Note) -->
+        <!-- COMPONENT: button-icon -->
+        <button id="fab-save-note" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Save calculation as new note" class="bg-accent text-on-accent w-14 h-14 rounded-full inline-flex items-center justify-center absolute -bottom-7 right-lg z-10 ring-4 ring-background transition-colors duration-key-press ease-key-press hover:opacity-90 active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-background">
+          <span class="material-symbols-outlined text-[24px]" aria-hidden="true">bookmark_add</span>
+        </button>
+      </section>
+
+      <!-- Calculator Keypad -->
+      <section aria-label="Calculator keypad" class="pt-md pb-sm">
+        <div class="grid grid-cols-4 gap-md">
+          <!-- Row 1 -->
+          <button data-key="clear" data-component-id="button-operator" data-component-type="button" data-component-variant="navy" type="button" class="bg-navy text-on-navy font-headline text-headline-md min-h-[60px] rounded-key transition-colors duration-key-press ease-key-press hover:opacity-90 active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <span data-design-text-token="headline-md">C</span>
+          </button>
+          <button data-key="backspace" data-component-id="button-operator" data-component-type="button" data-component-variant="navy" type="button" aria-label="Backspace" class="bg-navy text-on-navy font-headline text-headline-md min-h-[60px] rounded-key inline-flex items-center justify-center transition-colors duration-key-press ease-key-press hover:opacity-90 active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">backspace</span>
+          </button>
+          <button data-key="%" data-component-id="button-operator" data-component-type="button" data-component-variant="navy" type="button" class="bg-navy text-on-navy font-headline text-headline-md min-h-[60px] rounded-key transition-colors duration-key-press ease-key-press hover:opacity-90 active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <span data-design-text-token="headline-md">%</span>
+          </button>
+          <button data-key="/" data-component-id="button-operator" data-component-type="button" data-component-variant="navy" type="button" aria-label="Divide" class="bg-navy text-on-navy font-headline text-headline-md min-h-[60px] rounded-key transition-colors duration-key-press ease-key-press hover:opacity-90 active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <span data-design-text-token="headline-md">÷</span>
+          </button>
+
+          <!-- Row 2 -->
+          <button data-key="7" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="bg-surface text-on-surface font-headline text-headline-md min-h-[60px] rounded-key tabular-nums transition-colors duration-key-press ease-key-press hover:bg-surface-pressed active:bg-surface-pressed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <span data-design-text-token="headline-md">7</span>
+          </button>
+          <button data-key="8" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="bg-surface text-on-surface font-headline text-headline-md min-h-[60px] rounded-key tabular-nums transition-colors duration-key-press ease-key-press hover:bg-surface-pressed active:bg-surface-pressed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <span data-design-text-token="headline-md">8</span>
+          </button>
+          <button data-key="9" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="bg-surface text-on-surface font-headline text-headline-md min-h-[60px] rounded-key tabular-nums transition-colors duration-key-press ease-key-press hover:bg-surface-pressed active:bg-surface-pressed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <span data-design-text-token="headline-md">9</span>
+          </button>
+          <button data-key="*" data-component-id="button-operator" data-component-type="button" data-component-variant="navy" type="button" aria-label="Multiply" class="bg-navy text-on-navy font-headline text-headline-md min-h-[60px] rounded-key transition-colors duration-key-press ease-key-press hover:opacity-90 active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <span data-design-text-token="headline-md">×</span>
+          </button>
+
+          <!-- Row 3 -->
+          <button data-key="4" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="bg-surface text-on-surface font-headline text-headline-md min-h-[60px] rounded-key tabular-nums transition-colors duration-key-press ease-key-press hover:bg-surface-pressed active:bg-surface-pressed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <span data-design-text-token="headline-md">4</span>
+          </button>
+          <button data-key="5" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="bg-surface text-on-surface font-headline text-headline-md min-h-[60px] rounded-key tabular-nums transition-colors duration-key-press ease-key-press hover:bg-surface-pressed active:bg-surface-pressed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <span data-design-text-token="headline-md">5</span>
+          </button>
+          <button data-key="6" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="bg-surface text-on-surface font-headline text-headline-md min-h-[60px] rounded-key tabular-nums transition-colors duration-key-press ease-key-press hover:bg-surface-pressed active:bg-surface-pressed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <span data-design-text-token="headline-md">6</span>
+          </button>
+          <button data-key="-" data-component-id="button-operator" data-component-type="button" data-component-variant="navy" type="button" aria-label="Subtract" class="bg-navy text-on-navy font-headline text-headline-md min-h-[60px] rounded-key transition-colors duration-key-press ease-key-press hover:opacity-90 active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <span data-design-text-token="headline-md">−</span>
+          </button>
+
+          <!-- Row 4 -->
+          <button data-key="1" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="bg-surface text-on-surface font-headline text-headline-md min-h-[60px] rounded-key tabular-nums transition-colors duration-key-press ease-key-press hover:bg-surface-pressed active:bg-surface-pressed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <span data-design-text-token="headline-md">1</span>
+          </button>
+          <button data-key="2" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="bg-surface text-on-surface font-headline text-headline-md min-h-[60px] rounded-key tabular-nums transition-colors duration-key-press ease-key-press hover:bg-surface-pressed active:bg-surface-pressed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <span data-design-text-token="headline-md">2</span>
+          </button>
+          <button data-key="3" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="bg-surface text-on-surface font-headline text-headline-md min-h-[60px] rounded-key tabular-nums transition-colors duration-key-press ease-key-press hover:bg-surface-pressed active:bg-surface-pressed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <span data-design-text-token="headline-md">3</span>
+          </button>
+          <!-- Accent Plus Key -->
+          <button data-key="+" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" aria-label="Add" class="bg-accent text-on-accent font-headline text-headline-md min-h-[60px] rounded-key transition-colors duration-key-press ease-key-press hover:opacity-90 active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-background">
+            <span data-design-text-token="headline-md">+</span>
+          </button>
+
+          <!-- Row 5 -->
+          <button data-key="00" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="bg-surface text-on-surface font-headline text-headline-md min-h-[60px] rounded-key tabular-nums transition-colors duration-key-press ease-key-press hover:bg-surface-pressed active:bg-surface-pressed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <span data-design-text-token="headline-md">00</span>
+          </button>
+          <button data-key="0" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="bg-surface text-on-surface font-headline text-headline-md min-h-[60px] rounded-key tabular-nums transition-colors duration-key-press ease-key-press hover:bg-surface-pressed active:bg-surface-pressed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <span data-design-text-token="headline-md">0</span>
+          </button>
+          <button data-key="." data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="bg-surface text-on-surface font-headline text-headline-md min-h-[60px] rounded-key transition-colors duration-key-press ease-key-press hover:bg-surface-pressed active:bg-surface-pressed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <span data-design-text-token="headline-md">.</span>
+          </button>
+          <button data-key="=" data-component-id="button-operator" data-component-type="button" data-component-variant="navy" type="button" aria-label="Equals" class="bg-navy text-on-navy font-headline text-headline-md min-h-[60px] rounded-key transition-colors duration-key-press ease-key-press hover:opacity-90 active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <span data-design-text-token="headline-md">=</span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation Bar (4 Tabs, Calculator active) -->
+    <!-- COMPONENT: tabs-with-icon -->
+    <nav data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon" aria-label="Primary navigation" class="w-full bg-background border-t border-divider pt-sm pb-md">
+      <div role="tablist" aria-label="App sections" class="grid grid-cols-4">
+        <button role="tab" id="tab-calculator" aria-selected="true" tabindex="0" type="button" class="flex flex-col items-center justify-center gap-xs py-xs text-on-background transition-colors duration-tab-switch ease-tab-switch focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+          <span class="px-md py-xs rounded-full bg-accent text-on-accent inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">calculate</span>
+          </span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Calculator</span>
+        </button>
+        <button role="tab" id="tab-notes" aria-selected="false" tabindex="-1" type="button" class="flex flex-col items-center justify-center gap-xs py-xs text-on-surface-secondary hover:text-on-surface transition-colors duration-tab-switch ease-tab-switch focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+          <span class="py-xs inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">description</span>
+          </span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Notes</span>
+        </button>
+        <button role="tab" id="tab-tools" aria-selected="false" tabindex="-1" type="button" class="flex flex-col items-center justify-center gap-xs py-xs text-on-surface-secondary hover:text-on-surface transition-colors duration-tab-switch ease-tab-switch focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+          <span class="py-xs inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">handyman</span>
+          </span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Tools</span>
+        </button>
+        <button role="tab" id="tab-settings" aria-selected="false" tabindex="-1" type="button" class="flex flex-col items-center justify-center gap-xs py-xs text-on-surface-secondary hover:text-on-surface transition-colors duration-tab-switch ease-tab-switch focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+          <span class="py-xs inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">settings</span>
+          </span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Settings</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      const exprEl = document.getElementById('calc-expression');
+      const totalEl = document.getElementById('calc-total');
+      const statusEl = document.getElementById('save-status');
+      const titleInput = document.getElementById('note-title-input');
+      const fabBtn = document.getElementById('fab-save-note');
+
+      let rawExpression = '25000+12500+7500';
+
+      function formatNumberString(numStr) {
+        if (!numStr) return '0';
+        const parts = numStr.split('.');
+        const intPart = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+        return parts.length > 1 ? intPart + '.' + parts[1] : intPart;
+      }
+
+      function formatDisplayExpression(expr) {
+        return expr
+          .replace(/(\d+(?:\.\d+)?)/g, function (m) {
+            return formatNumberString(m);
+          })
+          .replace(/\+/g, ' + ')
+          .replace(/-/g, ' − ')
+          .replace(/\*/g, ' × ')
+          .replace(/\//g, ' ÷ ');
+      }
+
+      function evaluateExpression(expr) {
+        const sanitized = expr.replace(/[^0-9+\-*/.%]/g, '');
+        if (!sanitized) return 0;
+        const trimmed = sanitized.replace(/[+\-*/.%]+$/, '');
+        if (!trimmed) return 0;
+        try {
+          const withPercent = trimmed.replace(/(\d+(?:\.\d+)?)%/g, '($1/100)');
+          const result = Function('"use strict"; return (' + withPercent + ')')();
+          return Number.isFinite(result) ? result : 0;
+        } catch (e) {
+          return 0;
+        }
+      }
+
+      function updateDisplay() {
+        exprEl.textContent = rawExpression ? formatDisplayExpression(rawExpression) : '0';
+        const total = evaluateExpression(rawExpression);
+        const rounded = Math.round(total * 100) / 100;
+        totalEl.textContent = 'Rs ' + rounded.toLocaleString('en-US');
+      }
+
+      document.querySelectorAll('[data-key]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const key = btn.getAttribute('data-key');
+          if (key === 'clear') {
+            rawExpression = '';
+          } else if (key === 'backspace') {
+            rawExpression = rawExpression.slice(0, -1);
+          } else if (key === '=') {
+            const total = Math.round(evaluateExpression(rawExpression) * 100) / 100;
+            rawExpression = String(total);
+          } else if (['+', '-', '*', '/', '%'].includes(key)) {
+            if (rawExpression && !/[+\-*/%]$/.test(rawExpression)) {
+              rawExpression += key;
+            }
+          } else {
+            rawExpression += key;
+          }
+          statusEl.textContent = 'Unsaved changes';
+          updateDisplay();
+        });
+      });
+
+      fabBtn.addEventListener('click', function () {
+        if (!titleInput.value.trim()) {
+          titleInput.value = 'Untitled note';
+        }
+        statusEl.textContent = 'Saved to Notes';
+      });
+    })();
+  </script>
+
+
+</body></html>

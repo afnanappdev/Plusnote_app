@@ -1,0 +1,6 @@
+{
+  "name": "Plusnote",
+  "description": "Named, searchable calculations — calculator, saved calculation notes, currency and unit converters with Dark and Bright themes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
